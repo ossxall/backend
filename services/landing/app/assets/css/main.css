@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "./palette.css";
+
+@theme {
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --shadow-glow: 0 0 22px rgb(255 255 255 / 0.38), 0 0 70px rgb(255 255 255 / 0.2);
+  --shadow-glow-strong: 0 0 30px rgb(255 255 255 / 0.55), 0 0 90px rgb(255 255 255 / 0.3);
+  --shadow-glow-short: 0 0 18px rgb(255 255 255 / 0.3);
+  --shadow-glass: inset 0 0 18px rgb(255 255 255 / 0.08);
+  --shadow-glass-strong: inset 0 0 22px rgb(255 255 255 / 0.16), 0 0 30px rgb(255 255 255 / 0.14);
+  --shadow-window: 0 40px 120px -40px rgb(0 0 0 / 0.9);
+  --shadow-highlight: 0 0 60px rgb(255 255 255 / 0.14), inset 0 0 40px rgb(255 255 255 / 0.05);
+}
+
+@layer base {
+  body {
+    background:
+      radial-gradient(ellipse 70% 620px at 50% 0, var(--color-background-glow), transparent),
+      var(--color-background);
+    color: var(--color-text);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid white;
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-block cursor-pointer rounded-full border px-7 py-3.5 text-center text-[0.95rem] font-medium transition-[translate,box-shadow,background-color] duration-200 hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0;
+  }
+
+  .btn-primary {
+    @apply border-white bg-white text-background shadow-glow hover:shadow-glow-strong;
+  }
+
+  .btn-glass {
+    @apply border-white/20 bg-white/7 text-text shadow-glass backdrop-blur-lg hover:shadow-glass-strong;
+  }
+
+  .btn-sm {
+    @apply px-5 py-[9px] text-[0.875rem];
+  }
+
+  .feature-list li {
+    @apply py-1.5 text-[0.9rem] text-muted before:mr-2.5 before:text-text before:content-['✓'];
+  }
+
+  .data-table {
+    @apply w-full text-[0.75rem] whitespace-nowrap tabular-nums sm:text-[0.85rem];
+
+    :is(th, td) {
+      @apply border-b border-border py-1.5 pr-3 text-right font-normal;
+    }
+
+    :is(th, td):first-child {
+      @apply text-left;
+    }
+
+    thead th {
+      @apply sticky top-0 bg-surface;
+    }
+
+    td {
+      @apply text-text;
+    }
+  }
+
+  .chart text {
+    @apply fill-muted text-[11px] tabular-nums;
+  }
+
+  .tooltip {
+    @apply pointer-events-none absolute z-10 w-42 -translate-x-1/2 rounded-xl border border-white/15 bg-floating px-3 py-2.5 text-[0.78rem] shadow-window backdrop-blur-md;
+
+    dl {
+      @apply grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 text-muted tabular-nums;
+    }
+
+    dd {
+      @apply text-right text-text;
+    }
+
+    strong {
+      @apply mb-1 block text-[0.85rem];
+    }
+  }
+}

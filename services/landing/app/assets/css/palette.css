@@ -1,0 +1,16 @@
+/* Backtesting landing color palette */
+@theme {
+  --color-background: #07080e;
+  --color-background-glow: rgb(70 90 145 / 0.15);
+  --color-surface: #0e101a;
+  --color-featured-surface: #151722;
+  --color-floating: rgb(24 27 39 / 0.92);
+  --color-border: rgb(255 255 255 / 0.09);
+  --color-text: #f4f6fc;
+  --color-muted: #9fa4b3;
+
+  --color-fast: #3987e5;
+  --color-slow: #c98500;
+  --color-up: #26a69a;
+  --color-down: #ef5350;
+}
